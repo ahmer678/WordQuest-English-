@@ -1,1 +1,67 @@
-aW1wb3J0ICdwYWNrYWdlOmZsdXR0ZXIvbWF0ZXJpYWwuZGFydCc7CgppbXBvcnQgJ3NjcmVlbnMvaG9tZV9zY3JlZW4uZGFydCc7CmltcG9ydCAnc2NyZWVucy9wYWNrc19zY3JlZW4uZGFydCc7CmltcG9ydCAnc2NyZWVucy9wcm9ncmVzc19zY3JlZW4uZGFydCc7CmltcG9ydCAnc2NyZWVucy9zcGVha2luZ19zY3JlZW4uZGFydCc7CmltcG9ydCAnc2VydmljZXMvcHJlbWl1bV9zZXJ2aWNlLmRhcnQnOwoKdm9pZCBtYWluKCkgYXN5bmMgewogIFdpZGdldHNGbHV0dGVyQmluZGluZy5lbnN1cmVJbml0aWFsaXplZCgpOwogIGF3YWl0IFByZW1pdW1TZXJ2aWNlLmluc3RhbmNlLmxvYWQoKTsKICBydW5BcHAoY29uc3QgV29yZFF1ZXN0QXBwKCkpOwp9CgpjbGFzcyBXb3JkUXVlc3RBcHAgZXh0ZW5kcyBTdGF0ZWxlc3NXaWRnZXQgewogIGNvbnN0IFdvcmRRdWVzdEFwcCh7c3VwZXIua2V5fSk7CgogIEBvdmVycmlkZQogIFdpZGdldCBidWlsZChCdWlsZENvbnRleHQgY29udGV4dCkgewogICAgcmV0dXJuIE1hdGVyaWFsQXBwKAogICAgICB0aXRsZTogJ0VuZ2xpc2ggV29yZCBRdWVzdCcsCiAgICAgIGRlYnVnU2hvd0NoZWNrZWRNb2RlQmFubmVyOiBmYWxzZSwKICAgICAgdGhlbWU6IFRoZW1lRGF0YSgKICAgICAgICBjb2xvclNjaGVtZTogQ29sb3JTY2hlbWUuZnJvbVNlZWQoc2VlZENvbG9yOiBDb2xvcnMuZGVlcE9yYW5nZSksCiAgICAgICAgdXNlTWF0ZXJpYWwzOiB0cnVlLAogICAgICApLAogICAgICBob21lOiBjb25zdCBNYWluTmF2KCksCiAgICApOwogIH0KfQoKY2xhc3MgTWFpbk5hdiBleHRlbmRzIFN0YXRlZnVsV2lkZ2V0IHsKICBjb25zdCBNYWluTmF2KHtzdXBlci5rZXl9KTsKCiAgQG92ZXJyaWRlCiAgU3RhdGU8TWFpbk5hdj4gY3JlYXRlU3RhdGUoKSA9PiBfTWFpbk5hdlN0YXRlKCk7Cn0KCmNsYXNzIF9NYWluTmF2U3RhdGUgZXh0ZW5kcyBTdGF0ZTxNYWluTmF2PiB7CiAgaW50IF9pbmRleCA9IDA7CgogIHN0YXRpYyBjb25zdCBfcGFnZXMgPSBbCiAgICBIb21lU2NyZWVuKCksCiAgICBQYWNrc1NjcmVlbigpLAogICAgU3BlYWtpbmdTY3JlZW4oKSwKICAgIFByb2dyZXNzU2NyZWVuKCksCiAgXTsKCiAgQG92ZXJyaWRlCiAgV2lkZ2V0IGJ1aWxkKEJ1aWxkQ29udGV4dCBjb250ZXh0KSB7CiAgICByZXR1cm4gU2NhZmZvbGQoCiAgICAgIGJvZHk6IF9wYWdlc1tfaW5kZXhdLAogICAgICBib3R0b21OYXZpZ2F0aW9uQmFyOiBCb3R0b21OYXZpZ2F0aW9uQmFyKAogICAgICAgIGN1cnJlbnRJbmRleDogX2luZGV4LAogICAgICAgIG9uVGFwOiAoaSkgPT4gc2V0U3RhdGUoKCkgPT4gX2luZGV4ID0gaSksCiAgICAgICAgdHlwZTogQm90dG9tTmF2aWdhdGlvbkJhclR5cGUuZml4ZWQsCiAgICAgICAgc2VsZWN0ZWRJdGVtQ29sb3I6IENvbG9ycy5kZWVwT3JhbmdlLAogICAgICAgIGl0ZW1zOiBjb25zdCBbCiAgICAgICAgICBCb3R0b21OYXZpZ2F0aW9uQmFySXRlbShpY29uOiBJY29uKEljb25zLmhvbWUpLCBsYWJlbDogJ0hvbWUnKSwKICAgICAgICAgIEJvdHRvbU5hdmlnYXRpb25CYXJJdGVtKGljb246IEljb24oSWNvbnMuZ3JpZF92aWV3KSwgbGFiZWw6ICdQYWNrcycpLAogICAgICAgICAgQm90dG9tTmF2aWdhdGlvbkJhckl0ZW0oaWNvbjogSWNvbihJY29ucy5taWMpLCBsYWJlbDogJ1NwZWFrJyksCiAgICAgICAgICBCb3R0b21OYXZpZ2F0aW9uQmFySXRlbShpY29uOiBJY29uKEljb25zLmVtb2ppX2V2ZW50cyksIGxhYmVsOiAnUHJvZ3Jlc3MnKSwKICAgICAgICBdLAogICAgICApLAogICAgKTsKICB9Cn0K
+import 'package:flutter/material.dart';
+
+import 'screens/home_screen.dart';
+import 'screens/packs_screen.dart';
+import 'screens/progress_screen.dart';
+import 'screens/speaking_screen.dart';
+import 'services/premium_service.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await PremiumService.instance.load();
+  runApp(const WordQuestApp());
+}
+
+class WordQuestApp extends StatelessWidget {
+  const WordQuestApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'English Word Quest',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
+        useMaterial3: true,
+      ),
+      home: const MainNav(),
+    );
+  }
+}
+
+class MainNav extends StatefulWidget {
+  const MainNav({super.key});
+
+  @override
+  State<MainNav> createState() => _MainNavState();
+}
+
+class _MainNavState extends State<MainNav> {
+  int _index = 0;
+
+  static const _pages = [
+    HomeScreen(),
+    PacksScreen(),
+    SpeakingScreen(),
+    ProgressScreen(),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _pages[_index],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _index,
+        onTap: (i) => setState(() => _index = i),
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: Colors.deepOrange,
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.grid_view), label: 'Packs'),
+          BottomNavigationBarItem(icon: Icon(Icons.mic), label: 'Speak'),
+          BottomNavigationBarItem(icon: Icon(Icons.emoji_events), label: 'Progress'),
+        ],
+      ),
+    );
+  }
+}
