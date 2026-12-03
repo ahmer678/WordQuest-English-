@@ -1,0 +1,85 @@
+name: Build APK
+
+# Builds the WordQuest English debug APK and app bundle.
+# The sandbox that owns this repo cannot run Gradle (JVM networking is
+# blocked there), so the build happens here on GitHub Actions.
+# The release AAB is unsigned by design (no signing keys exist yet);
+# if the release bundle fails to sign, a debug bundle is built instead.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The launcher icon PNGs are not committed (binary files are pushed
+      # via the text-only snapshot tool). Generate plain placeholder
+      # icons so aapt can link @mipmap/ic_launcher. The real icon is
+      # added later.
+      - name: Generate placeholder launcher icons
+        run: |
+          python3 - <<'PY'
+          import os, struct, zlib
+
+          def chunk(typ, data):
+              c = struct.pack('>I', len(data)) + typ + data
+              return c + struct.pack('>I', zlib.crc32(typ + data) & 0xffffffff)
+
+          def png(path, size, rgb):
+              w = h = size
+              ihdr = struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)
+              raw = b''.join(b'\x00' + bytes(rgb) * w for _ in range(h))
+              data = chunk(b'IHDR', ihdr) + chunk(b'IDAT', zlib.compress(raw)) + chunk(b'IEND', b'')
+              open(path, 'wb').write(b'\x89PNG\r\n\x1a\n' + data)
+
+          for d, s in [('mipmap-mdpi', 48), ('mipmap-hdpi', 72),
+                       ('mipmap-xhdpi', 96), ('mipmap-xxhdpi', 144),
+                       ('mipmap-xxxhdpi', 192)]:
+              p = f'android/app/src/main/res/{d}'
+              os.makedirs(p, exist_ok=True)
+              png(f'{p}/ic_launcher.png', s, (10, 14, 28))
+          print('placeholder launcher icons written')
+          PY
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter 3.24.5
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: stable
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Build debug APK
+        run: flutter build apk --debug
+
+      - name: Build app bundle
+        run: flutter build appbundle --release || flutter build appbundle --debug
+
+      - name: Publish release with APK and AAB
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="build-${{ github.run_number }}"
+          FILES="build/app/outputs/flutter-apk/app-debug.apk"
+          for f in build/app/outputs/bundle/*/*.aab; do
+            [ -f "$f" ] && FILES="$FILES $f"
+          done
+          ls -la $FILES
+          gh release create "$TAG" $FILES \
+            --title "WordQuest build $TAG" \
+            --notes "Debug APK + app bundle built by GitHub Actions (run ${{ github.run_number }})."
