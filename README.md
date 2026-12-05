@@ -1,16 +1,27 @@
-# wordquest_english
+# English Word Quest
 
-WordQuest English — daily vocabulary quiz with pictures, pronunciation and Urdu meanings.
+Learn English vocabulary the fun way. A daily word quiz app with pictures, pronunciation and Urdu meanings.
+
+Built with Flutter. Package: `com.wordquest.wordquest_english`
+
+## Features
+
+- Daily vocabulary quiz with pictures
+- Pronunciation for every word
+- Urdu meanings
+- New words every day
+
+## Status
+
+Coming soon to Google Play. Closed testing is next after the Play Console account verification completes.
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+This is a Flutter application. To run it locally:
 
-A few resources to get you started if this is your first Flutter project:
+```
+flutter pub get
+flutter run
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+For help getting started with Flutter, view the [online documentation](https://docs.flutter.dev/).
