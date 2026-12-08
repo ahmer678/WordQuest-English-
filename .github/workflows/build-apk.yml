@@ -1,10 +1,12 @@
 name: Build APK
 
-# Builds the WordQuest English debug APK and app bundle.
+# Builds the WordQuest English debug APK and release-signed app bundle.
 # The sandbox that owns this repo cannot run Gradle (JVM networking is
 # blocked there), so the build happens here on GitHub Actions.
-# The release AAB is unsigned by design (no signing keys exist yet);
-# if the release bundle fails to sign, a debug bundle is built instead.
+# Release signing uses the upload keystore stored in GitHub Actions
+# secrets (ANDROID_KEYSTORE_BASE64, ANDROID_KEY_ALIAS,
+# ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_PASSWORD). The AAB is built
+# with --release only; Play Console rejects debug-signed bundles.
 
 on:
   push:
@@ -70,8 +72,19 @@ jobs:
       - name: Build debug APK
         run: flutter build apk --debug
 
+      - name: Set up release signing
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > android/app/upload-keystore.jks
+          cat > android/key.properties <<'EOF'
+          storePassword=${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          keyPassword=${{ secrets.ANDROID_KEY_PASSWORD }}
+          keyAlias=${{ secrets.ANDROID_KEY_ALIAS }}
+          storeFile=upload-keystore.jks
+          EOF
+          ls -la android/app/upload-keystore.jks
+
       - name: Build app bundle
-        run: flutter build appbundle --release || flutter build appbundle --debug
+        run: flutter build appbundle --release
 
       - name: Publish release with APK and AAB
         env:
@@ -85,4 +98,4 @@ jobs:
           ls -la $FILES
           gh release create "$TAG" $FILES \
             --title "WordQuest build $TAG" \
-            --notes "Debug APK + app bundle built by GitHub Actions (run ${{ github.run_number }})."
+            --notes "Debug APK + release-signed app bundle built by GitHub Actions (run ${{ github.run_number }})."
