@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../services/premium_service.dart';
 
+/// Rebuild trigger after transient CI failure.
 /// Premium is not available to buy yet. This screen only previews the
 /// planned benefits and must not imply that a purchase can be made.
 class PremiumScreen extends StatelessWidget {
