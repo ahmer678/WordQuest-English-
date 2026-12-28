@@ -50,8 +50,8 @@ class _OfflineRequiredScreenState extends State<OfflineRequiredScreen> {
             ),
             const SizedBox(height: 12),
             const Text(
-              'Connect to internet to continue with ads, or go Premium '
-              'for offline lessons.',
+              'Connect to internet to continue with ads. Premium offline '
+              'lessons are coming soon.',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 16),
             ),
@@ -71,7 +71,7 @@ class _OfflineRequiredScreenState extends State<OfflineRequiredScreen> {
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const PremiumScreen()),
               ),
-              child: const Text('Go Premium'),
+              child: const Text('Premium coming soon'),
             ),
           ],
         ),

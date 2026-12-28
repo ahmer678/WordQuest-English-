@@ -27,12 +27,14 @@ class PremiumService {
     _isPremium = value;
   }
 
-  /// What Premium unlocks (shown on the Premium screen).
+  /// Planned Premium benefits shown as coming soon. Premium is not
+  /// available to buy yet, so these must not be presented as unlocked.
   static const List<String> premiumFeatures = [
-    'All word packs, Travel, Food, Business, Sports',
+    'Offline lessons, learn without internet',
     'No ads',
-    'Offline Lessons, learn without internet',
-    'Speaking practice',
-    'Advanced levels and grammar quizzes',
+    'AI speaking practice by voice note',
+    'IELTS speaking mock by voice note',
+    'Greek course in Urdu and Hindi',
+    'All word packs, Travel, Food, Business, Sports',
   ];
 }

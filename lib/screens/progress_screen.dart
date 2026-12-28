@@ -86,7 +86,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                 subtitle: Text(
                   isPremium
                       ? 'All packs, no ads, offline, speaking practice.'
-                      : 'Upgrade to unlock all packs and speaking practice.',
+                      : 'Premium benefits are coming in a future update.',
                 ),
                 trailing: isPremium
                     ? null
@@ -96,7 +96,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                             builder: (_) => const PremiumScreen(),
                           ),
                         ),
-                        child: const Text('Go Premium'),
+                        child: const Text('Premium coming soon'),
                       ),
               ),
             ),

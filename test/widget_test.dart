@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wordquest_english/main.dart';
 import 'package:wordquest_english/screens/offline_required_screen.dart';
+import 'package:wordquest_english/screens/premium_screen.dart';
 import 'package:wordquest_english/services/connectivity_service.dart';
 
 void main() {
@@ -31,6 +32,15 @@ void main() {
     );
     expect(find.text('Internet required for free version'), findsOneWidget);
     expect(find.text('Check again'), findsOneWidget);
-    expect(find.text('Go Premium'), findsOneWidget);
+    expect(find.text('Premium coming soon'), findsOneWidget);
+  });
+
+  testWidgets('premium screen is honest coming soon', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: PremiumScreen()));
+    expect(find.text('Premium coming soon'), findsWidgets);
+    expect(find.text('Offline lessons, learn without internet'), findsOneWidget);
+    expect(find.text('AI speaking practice by voice note'), findsOneWidget);
+    expect(find.text('Go Premium'), findsNothing);
+    expect(find.text('Preview Premium (dev only)'), findsNothing);
   });
 }

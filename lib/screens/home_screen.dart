@@ -60,7 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 MaterialPageRoute(builder: (_) => const PremiumScreen()),
               ),
               child: const Text(
-                'Go Premium',
+                'Premium coming soon',
                 style: TextStyle(color: Colors.amber),
               ),
             ),

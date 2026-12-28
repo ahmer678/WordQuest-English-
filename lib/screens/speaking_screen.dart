@@ -36,7 +36,7 @@ class _SpeakingScreenState extends State<SpeakingScreen> {
                 const Icon(Icons.lock, size: 64, color: Colors.amber),
                 const SizedBox(height: 16),
                 const Text(
-                  'Speaking practice is a Premium feature.',
+                  'AI speaking practice is coming soon with Premium.',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 18),
                 ),
@@ -47,7 +47,7 @@ class _SpeakingScreenState extends State<SpeakingScreen> {
                       builder: (_) => const PremiumScreen(),
                     ),
                   ),
-                  child: const Text('See Premium'),
+                  child: const Text('Premium coming soon'),
                 ),
               ],
             ),

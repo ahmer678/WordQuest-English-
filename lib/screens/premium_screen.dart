@@ -2,87 +2,74 @@ import 'package:flutter/material.dart';
 
 import '../services/premium_service.dart';
 
-/// Premium upsell screen. No payment is wired in v1 — the button is a
-/// placeholder that explains the next step (Google Play Billing).
-class PremiumScreen extends StatefulWidget {
+/// Premium is not available to buy yet. This screen only previews the
+/// planned benefits and must not imply that a purchase can be made.
+class PremiumScreen extends StatelessWidget {
   const PremiumScreen({super.key});
 
-  @override
-  State<PremiumScreen> createState() => _PremiumScreenState();
-}
-
-class _PremiumScreenState extends State<PremiumScreen> {
   @override
   Widget build(BuildContext context) {
     final isPremium = PremiumService.instance.isPremium;
     return Scaffold(
       appBar: AppBar(title: const Text('Parluma Premium')),
-      body: Padding(
+      body: ListView(
         padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Text('👑', textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 64)),
-            const SizedBox(height: 12),
-            const Text(
-              'Unlock everything',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 20),
-            ...PremiumService.premiumFeatures.map(
-              (f) => Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
-                  children: [
-                    const Icon(Icons.check_circle, color: Colors.green),
-                    const SizedBox(width: 10),
-                    Expanded(child: Text(f, style: const TextStyle(fontSize: 16))),
-                  ],
-                ),
-              ),
-            ),
-            const Spacer(),
-            if (isPremium)
-              const Text(
-                'You already have Premium. Thank you! 👑',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 18, color: Colors.green),
-              )
-            else ...[
-              ElevatedButton(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'Payments open when the app is on Google Play. '
-                        'Premium unlocks with your Play subscription then.',
-                      ),
+        children: [
+          const Text(
+            '👑',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 64),
+          ),
+          const SizedBox(height: 12),
+          const Text(
+            'Premium coming soon',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Premium is not available to buy yet. These benefits are '
+            'planned for a future update.',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 16),
+          ),
+          const SizedBox(height: 20),
+          ...PremiumService.premiumFeatures.map(
+            (feature) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                children: [
+                  const Icon(Icons.schedule, color: Colors.amber),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      feature,
+                      style: const TextStyle(fontSize: 16),
                     ),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.amber,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                ),
-                child: const Text(
-                  'Go Premium',
-                  style: TextStyle(fontSize: 18, color: Colors.black),
-                ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 12),
-              // DEV ONLY: preview Premium in v1 builds.
-              OutlinedButton(
-                onPressed: () async {
-                  await PremiumService.instance.setPremium(true);
-                  if (mounted) setState(() {});
-                },
-                child: const Text('Preview Premium (dev only)'),
+            ),
+          ),
+          const SizedBox(height: 20),
+          if (isPremium)
+            const Text(
+              'Premium is already active on this device.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 18, color: Colors.green),
+            )
+          else
+            ElevatedButton(
+              onPressed: null,
+              style: ElevatedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 16),
               ),
-            ],
-          ],
-        ),
+              child: const Text(
+                'Premium coming soon',
+                style: TextStyle(fontSize: 18),
+              ),
+            ),
+        ],
       ),
     );
   }
