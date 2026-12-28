@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+
 import 'screens/home_screen.dart';
 import 'screens/packs_screen.dart';
 import 'screens/progress_screen.dart';
@@ -9,6 +11,11 @@ import 'services/premium_service.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await PremiumService.instance.load();
+  try {
+    await MobileAds.instance.initialize();
+  } catch (_) {
+    // Ads are optional. The app must keep working offline and with no ads.
+  }
   runApp(const WordQuestApp());
 }
 
@@ -18,7 +25,7 @@ class WordQuestApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'English Word Quest',
+      title: 'Parluma',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),

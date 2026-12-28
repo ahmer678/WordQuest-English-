@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../data/words.dart';
 import '../models/word.dart';
+import '../services/ads_service.dart';
 import '../services/progress_service.dart';
 import '../services/tts_service.dart';
 
@@ -34,6 +35,7 @@ class _QuizScreenState extends State<QuizScreen> {
   void initState() {
     super.initState();
     _words = dailyQuizWords(DateTime.now());
+    AdsService.instance.preloadInterstitial();
     _startWord();
   }
 
@@ -247,7 +249,12 @@ class _QuizScreenState extends State<QuizScreen> {
               ),
               const SizedBox(height: 24),
               ElevatedButton(
-                onPressed: () => Navigator.of(context).pop(),
+                onPressed: () async {
+                  await AdsService.instance
+                      .maybeShowInterstitialAfterQuiz();
+                  if (!mounted) return;
+                  Navigator.of(context).pop();
+                },
                 child: const Text('Back to home'),
               ),
             ],

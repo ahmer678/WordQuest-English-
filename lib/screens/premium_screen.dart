@@ -16,7 +16,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
   Widget build(BuildContext context) {
     final isPremium = PremiumService.instance.isPremium;
     return Scaffold(
-      appBar: AppBar(title: const Text('English Word Quest Premium')),
+      appBar: AppBar(title: const Text('Parluma Premium')),
       body: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(

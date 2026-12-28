@@ -4,6 +4,7 @@ import '../data/words.dart';
 import '../services/premium_service.dart';
 import '../services/progress_service.dart';
 import '../services/tts_service.dart';
+import '../widgets/home_banner_ad.dart';
 import 'pack_detail_screen.dart';
 import 'premium_screen.dart';
 import 'quiz_screen.dart';
@@ -50,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final isPremium = PremiumService.instance.isPremium;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('English Word Quest'),
+        title: const Text('Parluma'),
         actions: [
           if (!isPremium)
             TextButton(
@@ -64,6 +65,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
         ],
       ),
+      bottomNavigationBar: const HomeBannerAd(),
       body: RefreshIndicator(
         onRefresh: _load,
         child: ListView(
