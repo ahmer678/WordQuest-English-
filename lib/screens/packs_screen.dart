@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/words.dart';
 import '../services/premium_service.dart';
+import '../widgets/learning_gate.dart';
 import 'pack_detail_screen.dart';
 import 'premium_screen.dart';
 
@@ -31,15 +32,17 @@ class PacksScreen extends StatelessWidget {
               trailing: locked
                   ? const Icon(Icons.lock, color: Colors.amber)
                   : Text('$count words'),
-              onTap: () {
+              onTap: () async {
                 if (locked) {
-                  Navigator.of(context).push(
+                  await Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (_) => const PremiumScreen(),
                     ),
                   );
                 } else {
-                  Navigator.of(context).push(
+                  final allowed = await ensureLearningAccess(context);
+                  if (!allowed || !context.mounted) return;
+                  await Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (_) => PackDetailScreen(pack: pack),
                     ),

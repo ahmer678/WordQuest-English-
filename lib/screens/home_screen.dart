@@ -5,6 +5,7 @@ import '../services/premium_service.dart';
 import '../services/progress_service.dart';
 import '../services/tts_service.dart';
 import '../widgets/home_banner_ad.dart';
+import '../widgets/learning_gate.dart';
 import 'pack_detail_screen.dart';
 import 'premium_screen.dart';
 import 'quiz_screen.dart';
@@ -107,6 +108,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         minimumSize: const Size.fromHeight(52),
                       ),
                       onPressed: () async {
+                        final allowed = await ensureLearningAccess(context);
+                        if (!allowed || !context.mounted) return;
                         await Navigator.of(context).push(
                           MaterialPageRoute(
                             builder: (_) => const QuizScreen(),
@@ -199,11 +202,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     title: Text(p.title),
                     subtitle: Text(p.description),
                     trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => PackDetailScreen(pack: p),
-                      ),
-                    ),
+                    onTap: () async {
+                      final allowed = await ensureLearningAccess(context);
+                      if (!allowed || !context.mounted) return;
+                      await Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => PackDetailScreen(pack: p),
+                        ),
+                      );
+                    },
                   ),
                 ),
           ],

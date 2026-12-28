@@ -29,9 +29,9 @@ class PremiumService {
 
   /// What Premium unlocks (shown on the Premium screen).
   static const List<String> premiumFeatures = [
-    'All word packs — Travel, Food, Business, Sports',
+    'All word packs, Travel, Food, Business, Sports',
     'No ads',
-    'Offline mode — all words and audio on your phone',
+    'Offline Lessons, learn without internet',
     'Speaking practice',
     'Advanced levels and grammar quizzes',
   ];
