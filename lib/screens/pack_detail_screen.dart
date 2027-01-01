@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/words.dart';
 import '../models/word.dart';
 import '../services/tts_service.dart';
+import '../widgets/save_word_button.dart';
 
 /// Word list for one pack. Tap a word to hear it and see its meaning.
 class PackDetailScreen extends StatelessWidget {
@@ -39,6 +40,7 @@ class _WordTile extends StatelessWidget {
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         subtitle: Text(word.urdu),
+        trailing: SaveWordButton(wordId: word.id),
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),

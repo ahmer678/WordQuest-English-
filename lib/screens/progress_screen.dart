@@ -60,6 +60,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
                     const Divider(),
                     _row('📝 Quizzes finished', '$_quizzes'),
                     const Divider(),
+                    _row('🏆 Level',
+                        '${ProgressService.levelForScore(_score)}'),
+                    const Divider(),
                     _row(
                       '📚 Words learned',
                       '${_learned.length} / ${kAllWords.length}',

@@ -76,11 +76,11 @@ class _QuizScreenState extends State<QuizScreen> {
       _pickedId = picked.id;
       _phase = _Phase.answered;
     });
+    ProgressService.instance.recordAnswer(_current.id, correct: correct);
     if (correct) {
       _score += 10;
       _correct += 1;
       ProgressService.instance.addScore(10);
-      ProgressService.instance.markWordLearned(_current.id);
     }
     // Speak the answer out loud (BigBean style).
     TtsService.instance.speakWordWithExample(_current.word, _current.example);

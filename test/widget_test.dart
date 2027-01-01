@@ -5,6 +5,8 @@ import 'package:wordquest_english/main.dart';
 import 'package:wordquest_english/screens/offline_required_screen.dart';
 import 'package:wordquest_english/screens/premium_screen.dart';
 import 'package:wordquest_english/services/connectivity_service.dart';
+import 'package:wordquest_english/services/progress_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   testWidgets('Parluma home screen renders', (tester) async {
@@ -42,5 +44,32 @@ void main() {
     expect(find.text('AI speaking practice by voice note'), findsOneWidget);
     expect(find.text('Go Premium'), findsNothing);
     expect(find.text('Preview Premium (dev only)'), findsNothing);
+  });
+
+  test('revision queue puts wrong words first, correct removes', () async {
+    SharedPreferences.setMockInitialValues({});
+    final p = ProgressService.instance;
+    await p.recordAnswer('acorn', correct: false);
+    await p.recordAnswer('owl', correct: true);
+    var queue = await p.revisionQueue();
+    expect(queue.first, 'acorn');
+    await p.recordAnswer('acorn', correct: true);
+    queue = await p.revisionQueue();
+    expect(await p.wrongIds, isEmpty);
+  });
+
+  test('saved words toggle', () async {
+    SharedPreferences.setMockInitialValues({});
+    final p = ProgressService.instance;
+    expect(await p.toggleSaved('fox'), isTrue);
+    expect(await p.isSaved('fox'), isTrue);
+    expect(await p.toggleSaved('fox'), isFalse);
+    expect(await p.savedIds, isEmpty);
+  });
+
+  test('levels from score', () {
+    expect(ProgressService.levelForScore(0), 1);
+    expect(ProgressService.levelForScore(250), 3);
+    expect(ProgressService.levelProgress(250), 0.5);
   });
 }

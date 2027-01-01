@@ -9,6 +9,9 @@ import '../widgets/learning_gate.dart';
 import 'pack_detail_screen.dart';
 import 'premium_screen.dart';
 import 'quiz_screen.dart';
+import 'revision_screen.dart';
+import 'saved_words_screen.dart';
+import '../widgets/save_word_button.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -21,6 +24,8 @@ class _HomeScreenState extends State<HomeScreen> {
   int _score = 0;
   int _streak = 0;
   int _learned = 0;
+  int _revisionDue = 0;
+  int _saved = 0;
 
   @override
   void initState() {
@@ -38,11 +43,15 @@ class _HomeScreenState extends State<HomeScreen> {
     final score = await p.score;
     final streak = await p.streak;
     final learned = await p.learnedIds;
+    final revision = await p.revisionQueue();
+    final saved = await p.savedIds;
     if (!mounted) return;
     setState(() {
       _score = score;
       _streak = streak;
       _learned = learned.length;
+      _revisionDue = revision.length;
+      _saved = saved.length;
     });
   }
 
@@ -124,6 +133,71 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             const SizedBox(height: 16),
+            // Level progress.
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '🏆 Level ${ProgressService.levelForScore(_score)}',
+                      style: const TextStyle(
+                          fontSize: 18, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 8),
+                    LinearProgressIndicator(
+                      value: ProgressService.levelProgress(_score),
+                      minHeight: 10,
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                        '${_score % 100} / 100 points to Level ${ProgressService.levelForScore(_score) + 1}'),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            // Smart Daily Revision + Saved Words (free).
+            Card(
+              color: Colors.teal.shade50,
+              child: ListTile(
+                leading: const Text('🔁', style: TextStyle(fontSize: 28)),
+                title: const Text('Smart Daily Revision',
+                    style: TextStyle(fontWeight: FontWeight.bold)),
+                subtitle: Text(_revisionDue == 0
+                    ? 'Words you miss in quizzes will come here.'
+                    : '$_revisionDue word(s) ready to revise today.'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () async {
+                  final allowed = await ensureLearningAccess(context);
+                  if (!allowed || !context.mounted) return;
+                  await Navigator.of(context).push(
+                    MaterialPageRoute(
+                        builder: (_) => const RevisionScreen()),
+                  );
+                  _load();
+                },
+              ),
+            ),
+            const SizedBox(height: 8),
+            Card(
+              child: ListTile(
+                leading: const Text('🔖', style: TextStyle(fontSize: 28)),
+                title: const Text('Saved Words',
+                    style: TextStyle(fontWeight: FontWeight.bold)),
+                subtitle: Text('$_saved word(s) saved by you.'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () async {
+                  await Navigator.of(context).push(
+                    MaterialPageRoute(
+                        builder: (_) => const SavedWordsScreen()),
+                  );
+                  _load();
+                },
+              ),
+            ),
+            const SizedBox(height: 16),
             // Word of the day.
             Card(
               child: Padding(
@@ -184,6 +258,10 @@ class _HomeScreenState extends State<HomeScreen> {
                           .speakWordWithExample(wotd.word, wotd.example),
                       icon: const Icon(Icons.volume_up),
                       label: const Text('Hear pronunciation'),
+                    ),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: SaveWordButton(wordId: wotd.id),
                     ),
                   ],
                 ),

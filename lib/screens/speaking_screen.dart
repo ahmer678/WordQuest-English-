@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/words.dart';
+import '../services/ai_config.dart';
 import '../services/premium_service.dart';
 import '../services/tts_service.dart';
 import 'premium_screen.dart';
@@ -39,6 +40,14 @@ class _SpeakingScreenState extends State<SpeakingScreen> {
                   'AI speaking practice is coming soon with Premium.',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 18),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  AiConfig.isConfigured
+                      ? 'AI voice-note feedback is being prepared.'
+                      : 'You will send a voice note and get AI feedback. '
+                          'This is not live yet, no recording is sent anywhere.',
+                  textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 16),
                 ElevatedButton(
