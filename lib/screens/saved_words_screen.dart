@@ -4,6 +4,8 @@ import '../data/words.dart';
 import '../models/word.dart';
 import '../services/progress_service.dart';
 import '../services/tts_service.dart';
+import '../services/premium_service.dart';
+import '../widgets/premium_upsell.dart';
 import '../widgets/save_word_button.dart';
 
 /// Saved Words (free): bookmarked words in one list.
@@ -54,8 +56,20 @@ class _SavedWordsScreenState extends State<SavedWordsScreen> {
               : RefreshIndicator(
                   onRefresh: _load,
                   child: ListView.builder(
-                    itemCount: words.length,
+                    itemCount: words.length + 1,
                     itemBuilder: (context, i) {
+                      if (i == words.length) {
+                        return Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: PremiumUpsellCard(
+                            benefit:
+                                'Free plan saves up to '
+                                '${PremiumService.freeSavedWordsLimit} words '
+                                '(${words.length} used). Premium saves '
+                                'unlimited words.',
+                          ),
+                        );
+                      }
                       final w = words[i];
                       return Card(
                         margin: const EdgeInsets.symmetric(

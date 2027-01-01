@@ -37,7 +37,8 @@ class _SpeakingScreenState extends State<SpeakingScreen> {
                 const Icon(Icons.lock, size: 64, color: Colors.amber),
                 const SizedBox(height: 16),
                 const Text(
-                  'AI speaking practice is coming soon with Premium.',
+                  'AI speaking practice is coming soon with Premium '
+                  '(planned USD 2.99, with offline and no ads).',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 18),
                 ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../services/premium_service.dart';
 import '../services/progress_service.dart';
+import 'premium_upsell.dart';
 
 /// Bookmark toggle for a word (Saved Words, free feature).
 class SaveWordButton extends StatefulWidget {
@@ -31,6 +33,14 @@ class _SaveWordButtonState extends State<SaveWordButton> {
         color: _saved ? Colors.deepOrange : null,
       ),
       onPressed: () async {
+        if (!_saved && !PremiumService.instance.isPremium) {
+          final saved = await ProgressService.instance.savedIds;
+          if (saved.length >= PremiumService.freeSavedWordsLimit) {
+            if (!context.mounted) return;
+            await showSavedLimitDialog(context);
+            return;
+          }
+        }
         final now =
             await ProgressService.instance.toggleSaved(widget.wordId);
         if (!mounted) return;

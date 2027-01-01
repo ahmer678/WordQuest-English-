@@ -30,7 +30,7 @@ class PremiumScreen extends StatelessWidget {
           const SizedBox(height: 8),
           const Text(
             'Premium is not available to buy yet. Planned price: '
-            'USD 2.99 for adults and kids together, when it launches. '
+            'USD 2.99, when it launches. '
             'No payment can be taken in this version.',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 16),

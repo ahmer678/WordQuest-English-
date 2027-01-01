@@ -4,6 +4,7 @@ import '../data/words.dart';
 import '../models/word.dart';
 import '../services/progress_service.dart';
 import '../services/tts_service.dart';
+import '../widgets/premium_upsell.dart';
 import '../widgets/save_word_button.dart';
 
 /// Smart Daily Revision (free): revises words the user got wrong or
@@ -91,6 +92,13 @@ class _RevisionScreenState extends State<RevisionScreen> {
                               textAlign: TextAlign.center,
                             ),
                             const SizedBox(height: 20),
+                            const PremiumUpsellCard(
+                              benefit:
+                                  'Free revision is 5 words a day. Premium '
+                                  'gives unlimited revision so weak words '
+                                  'come back until you master them.',
+                            ),
+                            const SizedBox(height: 12),
                             ElevatedButton(
                               onPressed: () => Navigator.of(context).pop(),
                               child: const Text('Back to home'),

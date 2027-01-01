@@ -50,8 +50,8 @@ class _OfflineRequiredScreenState extends State<OfflineRequiredScreen> {
             ),
             const SizedBox(height: 12),
             const Text(
-              'Connect to internet to continue with ads. Premium offline '
-              'lessons are coming soon.',
+              'Connect to internet to continue with ads. Premium (coming '
+              'soon, planned USD 2.99) adds offline lessons and no ads.',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 16),
             ),

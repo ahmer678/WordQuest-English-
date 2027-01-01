@@ -11,6 +11,12 @@ class PremiumService {
 
   static const _kPremium = 'wq_premium';
 
+  /// Free plan limits. Premium removes them. Adult app only,
+  /// no Kids Mode in this build.
+  static const int freeSavedWordsLimit = 10;
+  static const int freeRevisionPerDay = 5;
+  static const String plannedPrice = 'USD 2.99';
+
   bool _isPremium = false;
   bool get isPremium => _isPremium;
 
@@ -36,5 +42,6 @@ class PremiumService {
     'IELTS speaking mock by voice note',
     'Greek course in Urdu and Hindi',
     'All word packs, Travel, Food, Business, Sports',
+    'Unlimited saved words and daily revision',
   ];
 }
